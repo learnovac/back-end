@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Sora:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 204 24% 20%;
+    --foreground: 180 11% 93%;
+
+    --card: 207 24% 16%;
+    --card-foreground: 180 11% 93%;
+
+    --popover: 207 24% 16%;
+    --popover-foreground: 180 11% 93%;
+
+    --primary: 25 100% 66%;
+    --primary-foreground: 204 24% 20%;
+
+    --secondary: 207 14% 78%;
+    --secondary-foreground: 204 24% 20%;
+
+    --muted: 207 24% 16%;
+    --muted-foreground: 207 14% 78%;
+
+    --accent: 25 100% 66%;
+    --accent-foreground: 204 24% 20%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 180 11% 93%;
+
+    --success: 142 71% 45%;
+    --warning: 38 92% 50%;
+
+    --border: 207 14% 30%;
+    --input: 207 14% 25%;
+    --ring: 25 100% 66%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 204 24% 18%;
+    --sidebar-foreground: 180 11% 93%;
+    --sidebar-primary: 25 100% 66%;
+    --sidebar-primary-foreground: 204 24% 20%;
+    --sidebar-accent: 207 24% 22%;
+    --sidebar-accent-foreground: 180 11% 93%;
+    --sidebar-border: 207 14% 25%;
+    --sidebar-ring: 25 100% 66%;
+
+    --glass: 204 24% 20%;
+    --glass-border: 207 14% 35%;
+    --glow-primary: 25 100% 66%;
+  }
+
+  .light {
+    --background: 210 20% 96%;
+    --foreground: 207 24% 16%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 207 24% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 207 24% 16%;
+
+    --primary: 25 100% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 207 14% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 15% 92%;
+    --muted-foreground: 207 14% 45%;
+
+    --accent: 25 100% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 40%;
+    --warning: 38 92% 50%;
+
+    --border: 210 15% 85%;
+    --input: 210 15% 90%;
+    --ring: 25 100% 55%;
+
+    --sidebar-background: 210 15% 94%;
+    --sidebar-foreground: 207 24% 16%;
+    --sidebar-primary: 25 100% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 15% 90%;
+    --sidebar-accent-foreground: 207 24% 16%;
+    --sidebar-border: 210 15% 85%;
+    --sidebar-ring: 25 100% 55%;
+
+    --glass: 0 0% 100%;
+    --glass-border: 210 15% 80%;
+    --glow-primary: 25 100% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-glass-border/30 rounded-2xl;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .light .glass-card {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .glass-card-glow {
+    @apply glass-card;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 155, 81, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .light .glass-card-glow {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 0 15px rgba(255, 155, 81, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .glow-border {
+    border: 1px solid hsl(var(--primary) / 0.3);
+    box-shadow: 0 0 15px hsl(var(--primary) / 0.1), inset 0 0 15px hsl(var(--primary) / 0.05);
+  }
+
+  .neon-text {
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.5), 0 0 30px hsl(var(--primary) / 0.2);
+  }
+
+  .light .neon-text {
+    text-shadow: none;
+  }
+
+  .accent-border-left {
+    @apply border-l-2 border-l-primary;
+  }
+
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .glow-filter {
+    filter: drop-shadow(0 0 10px hsl(var(--primary) / 0.3));
+  }
+}
+
+@layer utilities {
+  @keyframes pulseGlow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 5px hsl(var(--primary) / 0.3);
+    }
+
+    50% {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.6), 0 0 40px hsl(var(--primary) / 0.2);
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes waveform {
+    0% {
+      transform: scaleY(0.3);
+    }
+
+    50% {
+      transform: scaleY(1);
+    }
+
+    100% {
+      transform: scaleY(0.3);
+    }
+  }
+
+  @keyframes nodeGlow {
+
+    0%,
+    100% {
+      opacity: 0.3;
+      r: 3;
+    }
+
+    50% {
+      opacity: 1;
+      r: 5;
+    }
+  }
+
+  @keyframes dataFlow {
+    0% {
+      stroke-dashoffset: 100;
+    }
+
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes progressPulse {
+
+    0%,
+    100% {
+      opacity: 0.8;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes ripple {
+    0% {
+      transform: scale(0);
+      opacity: 0.5;
+    }
+
+    100% {
+      transform: scale(4);
+      opacity: 0;
+    }
+  }
+
+  @keyframes slideUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes gridPulse {
+
+    0%,
+    100% {
+      opacity: 0.03;
+    }
+
+    50% {
+      opacity: 0.08;
+    }
+  }
+}
